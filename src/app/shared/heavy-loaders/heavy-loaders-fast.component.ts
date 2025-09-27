@@ -1,10 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-heavy-loaders-fast',
-  imports: [],
+  imports: [NgClass],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <h1>Hola mundo</h1>`
+  <section [ngClass]="['w-full', cssClass()]">
+    <ng-content />
+  </section>
+  `
 })
-export class HeavyLoadersFastComponent { }
+export class HeavyLoadersFastComponent {
+
+  cssClass = input.required<string>();
+
+  constructor() {
+    console.log('heavy loader fast');
+  }
+
+ }
