@@ -9,12 +9,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SideMenuComponent {
-
-  public menuItems = routes.map(
-    route => route.children ?? []
-  ).flat()
-    .filter(route => route && route.path)
-    .filter(route => !route.path?.includes(':'));
+  public menuItems = routes
+    .map((route) => route.children ?? [])
+    .flat()
+    .filter((route) => route && route.path)
+    .filter((route) => !route.path?.includes(':'));
 
   constructor() {
     // const dashboardRoutes = routes.map(
@@ -23,5 +22,4 @@ export class SideMenuComponent {
     //   .filter(route => route && route.path)
     //   .filter(route => !route.path?.includes(':'));
   }
-
 }

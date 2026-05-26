@@ -7,12 +7,15 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withViewTransitions({
-      skipInitialTransition: true,
-      // onViewTransitionCreated(transitionInfo) {
-      //   console.log({transitionInfo})
-      // }
-    }),),
+    provideRouter(
+      routes,
+      withViewTransitions({
+        skipInitialTransition: true,
+        // onViewTransitionCreated(transitionInfo) {
+        //   console.log({transitionInfo})
+        // }
+      }),
+    ),
     provideHttpClient(withFetch()),
-  ]
+  ],
 };

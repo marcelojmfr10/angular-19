@@ -10,7 +10,5 @@ import { TitleComponent } from '@shared/title/title.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class UsersComponent {
-
   usersService = inject(UsersService);
-
 }

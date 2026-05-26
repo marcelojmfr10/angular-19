@@ -6,17 +6,15 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   imports: [NgClass],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section [ngClass]="['w-full', cssClass()]">
-    <ng-content />
-  </section>
-  `
+    <section [ngClass]="['w-full', cssClass()]">
+      <ng-content />
+    </section>
+  `,
 })
 export class HeavyLoadersFastComponent {
-
   cssClass = input.required<string>();
 
   constructor() {
     console.log('heavy loader fast');
   }
-
- }
+}

@@ -1,5 +1,10 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
 import { TitleComponent } from '@shared/title/title.component';
 
 @Component({
@@ -7,15 +12,14 @@ import { TitleComponent } from '@shared/title/title.component';
   imports: [TitleComponent, JsonPipe],
   template: `<app-title [title]="currentFramework()" />
 
-  <pre>{{frameworkasSignal() | json}}</pre>
-  <pre>{{frameworkAsProperty | json}}</pre>
-
-  `,
+    <pre>{{ frameworkasSignal() | json }}</pre>
+    <pre>{{ frameworkAsProperty | json }}</pre> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class ChangeDetectionComponent {
-
-  public currentFramework = computed(() => `Change detection - ${this.frameworkasSignal().name}`);
+  public currentFramework = computed(
+    () => `Change detection - ${this.frameworkasSignal().name}`,
+  );
 
   public frameworkasSignal = signal({
     name: 'Angular',
@@ -35,14 +39,13 @@ export default class ChangeDetectionComponent {
       //   name: 'React',
       // }));
 
-      this.frameworkasSignal.update(value => {
+      this.frameworkasSignal.update((value) => {
         value.name = 'React';
 
-        return {...value};
-      })
+        return { ...value };
+      });
 
-      console.log('hecho')
+      console.log('hecho');
     }, 3000);
   }
-
- }
+}

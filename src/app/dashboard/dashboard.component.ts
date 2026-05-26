@@ -8,4 +8,4 @@ import { SideMenuComponent } from '@shared/side-menu/side-menu.component';
   templateUrl: './dashboard.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class DashboardComponent { }
+export default class DashboardComponent {}

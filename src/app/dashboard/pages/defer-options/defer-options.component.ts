@@ -8,8 +8,4 @@ import { TitleComponent } from '@shared/title/title.component';
   templateUrl: './defer-options.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class DeferOptionsComponent {
-
-
-
- }
+export default class DeferOptionsComponent {}

@@ -1,4 +1,3 @@
-
 export interface UsersResponse {
   page: number;
   per_page: number;
@@ -25,4 +24,3 @@ export interface Support {
   url: string;
   text: string;
 }
-
